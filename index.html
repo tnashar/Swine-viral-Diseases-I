@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swine Viral Diseases Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.5s ease, opacity 0.4s ease, padding 0.3s ease;
+        }
+        
+        .section-content.active {
+            max-height: 3000px;
+            opacity: 1;
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+        }
+
+        .arrow-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .arrow-icon.rotate {
+            transform: rotate(180deg);
+        }
+
+        .disease-section {
+            transition: all 0.3s ease;
+        }
+
+        .disease-section:hover {
+            transform: translateY(-3px);
+        }
+
+        .accordion-item {
+            cursor: pointer;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.2s ease;
+        }
+
+        .accordion-content.open {
+            max-height: 800px;
+            opacity: 1;
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-rose-50 to-red-50 min-h-screen p-4 sm:p-6">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header Section -->
+        <header class="bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 p-8 text-white text-center rounded-3xl shadow-2xl mb-6">
+            <div class="inline-block mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto text-white">
+                    <path d="M2 8v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8"/>
+                    <path d="M12 3v4"/>
+                    <path d="M7 3v4"/>
+                    <path d="M17 3v4"/>
+                    <rect x="2" y="5" width="20" height="4"/>
+                </svg>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mb-2">
+                🐷 Key Viral Pathogens in Swine
+            </h1>
+            <p class="text-pink-100 text-lg font-medium">
+                PCV2, Swine Influenza, and PRRSV
+            </p>
+        </header>
+
+        <!-- Executive Summary -->
+        <div class="bg-gradient-to-r from-slate-700 to-slate-800 p-6 rounded-2xl shadow-xl mb-6 text-white">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">📋</span>
+                Executive Summary
+            </h2>
+            <div class="grid md:grid-cols-3 gap-4 text-sm">
+                <div>
+                    <h3 class="font-bold text-cyan-300 mb-2">🔴 PCV2</h3>
+                    <p class="text-slate-200">Ubiquitous pathogen causing PCVAD (PMWS, PDNS, reproductive failure). Most costly when co-infected.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-cyan-300 mb-2">🦠 Swine Influenza</h3>
+                    <p class="text-slate-200">Acute respiratory disease. Pigs are "mixing vessels" for avian & human strains. Significant economic impact.</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-cyan-300 mb-2">🔵 PRRSV</h3>
+                    <p class="text-slate-200">Most costly swine pathogen worldwide. Causes "blue ear" and late-term abortions. Reportable disease.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disease Sections Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+            <!-- PCV2 Section -->
+            <div class="disease-section bg-gradient-to-br from-red-500 to-rose-600 rounded-2xl shadow-xl overflow-hidden">
+                <button class="w-full p-6 text-left text-white focus:outline-none hover:bg-black/10 transition-colors" onclick="toggleSection('pcv')">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                                <circle cx="12" cy="12" r="10"/>
+                                <circle cx="12" cy="12" r="6"/>
+                                <circle cx="12" cy="12" r="2"/>
+                            </svg>
+                        </div>
+                        <div id="pcv-arrow" class="arrow-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="inline-block px-2 py-1 bg-white/30 backdrop-blur-sm rounded-full text-xs font-bold mb-2">CIRCOVIRIDAE</span>
+                    <h2 class="text-2xl font-bold mb-1">Porcine Circovirus 2</h2>
+                    <p class="text-red-100 text-sm">PCV2 • PCVAD • Co-infection Factor</p>
+                </button>
+
+                <div id="pcv-content" class="section-content px-6">
+                    <div class="space-y-3">
+                        <div class="p-4 bg-white/95 rounded-xl">
+                            <p class="text-gray-700 text-sm italic">Ubiquitous pathogen causing PCVAD syndromes. Most infections subclinical, but co-infections dramatically increase severity.</p>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('pcv', 1)">
+                                <h3 class="font-bold text-red-700 text-base">🦠 Pathogenesis</h3>
+                                <svg id="pcv-icon-1" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="pcv-acc-1" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Infects monocytes, macrophages, B/T lymphocytes, epithelial & endothelial cells. Causes <strong>lymphocyte depletion</strong>. Key finding: macrophages with <strong>"botryoid" (grape-like) inclusions</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('pcv', 2)">
+                                <h3 class="font-bold text-red-700 text-base">🏥 PCVAD Syndromes</h3>
+                                <svg id="pcv-icon-2" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="pcv-acc-2" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>PMWS:</strong> Postweaning Multisystemic Wasting (7-16 wks, most common). <strong>PDNS:</strong> Dermatitis & Nephropathy (skin necrosis, rear legs). <strong>PRD:</strong> Reproductive failure, late-term abortion. <strong>PRDC:</strong> Respiratory complex.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('pcv', 3)">
+                                <h3 class="font-bold text-red-700 text-base">⚠️ Co-infection Factor</h3>
+                                <svg id="pcv-icon-3" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="pcv-acc-3" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Clinical disease <strong>significantly enhanced by co-infections</strong> with Porcine parvovirus, PRRSV, M. hyopneumoniae, SIV. Mortality up to 50% when co-infected.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('pcv', 4)">
+                                <h3 class="font-bold text-red-700 text-base">📡 Transmission</h3>
+                                <svg id="pcv-icon-4" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="pcv-acc-4" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Direct contact, fomites, biting insects. Shed in blood, saliva, feces, urine, semen.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-red-50 border-2 border-red-300 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('pcv', 5)">
+                                <h3 class="font-bold text-red-900 text-base">💉 Diagnosis & Control</h3>
+                                <svg id="pcv-icon-5" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="pcv-acc-5" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Dx:</strong> Clinical wasting + lesions + IHC/qPCR. Serology unhelpful (virus widespread). <strong>Control:</strong> Vaccination (chimeric PCV1/PCV2), good nutrition, disinfection.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIV Section -->
+            <div class="disease-section bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl shadow-xl overflow-hidden">
+                <button class="w-full p-6 text-left text-white focus:outline-none hover:bg-black/10 transition-colors" onclick="toggleSection('siv')">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                                <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+                                <path d="M12 12v9"/>
+                                <path d="M8 17l4 4 4-4"/>
+                            </svg>
+                        </div>
+                        <div id="siv-arrow" class="arrow-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="inline-block px-2 py-1 bg-white/30 backdrop-blur-sm rounded-full text-xs font-bold mb-2">ORTHOMYXOVIRIDAE</span>
+                    <h2 class="text-2xl font-bold mb-1">Swine Influenza Virus</h2>
+                    <p class="text-blue-100 text-sm">SIV • Mixing Vessel • H1N2/H3N2</p>
+                </button>
+
+                <div id="siv-content" class="section-content px-6">
+                    <div class="space-y-3">
+                        <div class="p-4 bg-white/95 rounded-xl">
+                            <p class="text-gray-700 text-sm italic">Acute respiratory disease with significant economic impact. Pigs are "mixing vessels" for avian & human influenza strains.</p>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('siv', 1)">
+                                <h3 class="font-bold text-blue-700 text-base">🔬 Mixing Vessel Role</h3>
+                                <svg id="siv-icon-1" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="siv-acc-1" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Pigs possess receptors for <strong>both avian and human influenza</strong>. This facilitates genetic reassortment, creating novel strains. Current viruses are reassortants of swine, avian, and human viruses.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('siv', 2)">
+                                <h3 class="font-bold text-blue-700 text-base">🏥 Clinical Signs</h3>
+                                <svg id="siv-icon-2" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="siv-acc-2" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Incubation: 24-72 hrs. <strong>Fever >42°C</strong>, apathy, respiratory distress, <strong>paroxysmal coughing</strong>, sneezing, nasal discharge. Recovery in 3-6 days. <strong>Low mortality (~1%)</strong> but significant weight loss.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('siv', 3)">
+                                <h3 class="font-bold text-blue-700 text-base">🔬 Pathology</h3>
+                                <svg id="siv-icon-3" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="siv-acc-3" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Broncho-interstitial pneumonia</strong> with sharply demarcated lesions in <strong>apical & cardiac lobes</strong>. Epithelial surfaces denuded, interstitial pneumonia, emphysema.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('siv', 4)">
+                                <h3 class="font-bold text-blue-700 text-base">📆 Epidemiology</h3>
+                                <svg id="siv-icon-4" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="siv-acc-4" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Outbreaks most common in <strong>late fall/winter</strong> or with new pig introductions. Can be year-round in confined spaces. May become enzootic.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-blue-50 border-2 border-blue-300 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('siv', 5)">
+                                <h3 class="font-bold text-blue-900 text-base">💉 Diagnosis & Control</h3>
+                                <svg id="siv-icon-5" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="siv-acc-5" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Dx:</strong> RT-PCR, virus isolation (MDCK cells/eggs), IF, IHC. <strong>Control:</strong> Killed vaccines (H1N2 & H3N2). Vaccines reduce signs but <strong>don't prevent infection</strong>. "All in-all-out" management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRRSV Section -->
+            <div class="disease-section bg-gradient-to-br from-purple-600 to-violet-700 rounded-2xl shadow-xl overflow-hidden">
+                <button class="w-full p-6 text-left text-white focus:outline-none hover:bg-black/10 transition-colors" onclick="toggleSection('prrsv')">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-14 h-14 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+                                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                <line x1="12" y1="9" x2="12" y2="13"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                        <div id="prrsv-arrow" class="arrow-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <span class="inline-block px-2 py-1 bg-white/30 backdrop-blur-sm rounded-full text-xs font-bold mb-2">REPORTABLE • ARTERIVIRIDAE</span>
+                    <h2 class="text-2xl font-bold mb-1">PRRS Virus</h2>
+                    <p class="text-purple-100 text-sm">PRRSV • Blue Ear • Most Costly</p>
+                </button>
+
+                <div id="prrsv-content" class="section-content px-6">
+                    <div class="space-y-3">
+                        <div class="p-4 bg-white/95 rounded-xl">
+                            <p class="text-gray-700 text-sm italic"><strong>Most costly swine disease worldwide.</strong> Two phases: reproductive failure & postweaning respiratory disease ("blue ear").</p>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 1)">
+                                <h3 class="font-bold text-purple-700 text-base">🦠 Pathogenesis</h3>
+                                <svg id="prrsv-icon-1" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-1" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Arterivirus. Infects <strong>lung macrophages</strong>, endothelial cells, epithelial cells, uterine wall. Two genotypes: Type 1 (European) & Type 2 (North American).</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 2)">
+                                <h3 class="font-bold text-purple-700 text-base">🏥 Phase 1: Reproductive</h3>
+                                <svg id="prrsv-icon-2" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-2" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Late-stage gestation (>90 days):</strong> premature birth, stillbirths, mummified fetuses. Abortion rates >10%. Piglets born weak, often die from respiratory infection.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 3)">
+                                <h3 class="font-bold text-purple-700 text-base">🫁 Phase 2: Respiratory</h3>
+                                <svg id="prrsv-icon-3" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-3" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Postweaning (4-10 weeks):</strong> anorexia, fever, dyspnea, pneumonia, roughened hair. <strong>Hallmark: "Blue ear"</strong> - transient hyperemia/cyanosis of ears and extremities.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 4)">
+                                <h3 class="font-bold text-purple-700 text-base">📡 Transmission</h3>
+                                <svg id="prrsv-icon-4" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-4" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Direct contact, transplacental, aerosols. Shed in all secretions/excretions including semen. Spread between herds via infected swine/semen.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-white/95 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 5)">
+                                <h3 class="font-bold text-purple-700 text-base">🔬 Pathology</h3>
+                                <svg id="prrsv-icon-5" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-5" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm">Enlarged lymph nodes, <strong>interstitial pneumonia</strong>. Key: PRRSV typically <strong>does NOT affect bronchioles</strong>.</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item bg-purple-50 border-2 border-purple-300 rounded-xl overflow-hidden">
+                            <div class="p-3 flex justify-between items-center" onclick="toggleAccordion('prrsv', 6)">
+                                <h3 class="font-bold text-purple-900 text-base">💉 Diagnosis & Control</h3>
+                                <svg id="prrsv-icon-6" class="accordion-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="6 9 12 15 18 9"/>
+                                </svg>
+                            </div>
+                            <div id="prrsv-acc-6" class="accordion-content px-3">
+                                <p class="text-gray-700 text-sm"><strong>Dx:</strong> RT-PCR (differentiates US/EU strains), IHC, ELISA. <strong>Control:</strong> Infection-free herds: exclusion, herd closure. Endemic herds: MLV vaccines (Zoetis, Boehringer), management strategies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Common Co-Pathogens Section -->
+        <div class="bg-white p-6 rounded-2xl shadow-xl mb-6">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 flex items-center">
+                <span class="text-3xl mr-3">🔬</span>
+                Common Co-Pathogens in Swine
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-bold text-lg text-blue-700 mb-3">🦠 Other Viral Pathogens</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 font-bold">•</span>
+                            <span><strong>Nipah virus:</strong> Zoonotic paramyxovirus</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 font-bold">•</span>
+                            <span><strong>Swine Respiratory Coronavirus:</strong> Respiratory disease</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 font-bold">•</span>
+                            <span><strong>Pseudorabies:</strong> Herpesvirus, neurologic disease</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 mr-2 font-bold">•</span>
+                            <span><strong>Porcine Parvovirus:</strong> Reproductive failure</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-red-700 mb-3">🔴 Bacterial Pathogens</h3>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">•</span>
+                            <span><strong>Pasteurella multocida:</strong> Pneumonia</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">•</span>
+                            <span><strong>Mycoplasma hyopneumoniae:</strong> Enzootic pneumonia</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">•</span>
+                            <span><strong>Streptococcus suis:</strong> Meningitis, septicemia</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">•</span>
+                            <span><strong>Actinobacillus pleuropneumoniae:</strong> Pleuropneumonia</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-red-500 mr-2 font-bold">•</span>
+                            <span><strong>Haemophilus parasuis:</strong> Glässer's disease</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Differential Diagnosis -->
+        <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-6 rounded-2xl shadow-xl mb-6 text-white">
+            <h2 class="text-2xl font-bold mb-4 flex items-center">
+                <span class="text-3xl mr-3">⚠️</span>
+                Critical: Differential Diagnosis
+            </h2>
+            <p class="text-amber-50 text-sm leading-relaxed">
+                Clinical signs of PCV2, SIV, and PRRSV often <strong>overlap with each other</strong> and with bacterial infections. 
+                Accurate diagnosis requires <strong>combination of clinical observation, pathology, and laboratory testing</strong> (PCR, IHC, serology). 
+                Co-infections are common and significantly complicate diagnosis and increase disease severity.
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="p-5 text-center bg-white rounded-2xl shadow-lg">
+            <p class="text-gray-700 text-sm font-medium">
+                📚 <strong>Economic Impact:</strong> These three pathogens cause the most significant economic losses in global swine production through mortality, reduced growth rates, reproductive failures, and treatment costs.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleSection(section) {
+            const content = document.getElementById(section + '-content');
+            const arrow = document.getElementById(section + '-arrow');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                arrow.classList.remove('rotate');
+            } else {
+                content.classList.add('active');
+                arrow.classList.add('rotate');
+            }
+        }
+
+        function toggleAccordion(section, num) {
+            const content = document.getElementById(section + '-acc-' + num);
+            const icon = document.getElementById(section + '-icon-' + num);
+            
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.classList.remove('rotate');
+            } else {
+                content.classList.add('open');
+                icon.classList.add('rotate');
+            }
+        }
+    </script>
+
+</body>
+</html>
